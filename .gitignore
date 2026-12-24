@@ -1,0 +1,10 @@
+venv/
+.venv/
+
+# model weights are large; regenerate them from the notebook
+models/*.pth
+*.zip
+deepfake_outputs/
+
+Demo/*
+test/*
