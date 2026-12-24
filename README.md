@@ -14,12 +14,16 @@ Trained on 12,000 images, validated on 2,000, evaluated on 2,000 held-out images
 | Model | Test accuracy | Precision (Fake) | Recall (Fake) | F1 (Fake) | ROC-AUC |
 |---|---|---|---|---|---|
 | NN (MLP) | 70.00% | 68.94% | 72.80% | 70.82% | 77.06% |
-| CNN (3 blocks) | 81.40% | 84.89% | 76.40% | 80.42% | 89.65% |
+| CNN (3 blocks) | 81.30% | 82.95% | 78.80% | 80.82% | 89.33% |
 | ResNet18 baseline | 84.95% | 91.26% | 77.30% | 83.70% | 94.46% |
-| ResNet18 improved | 95.00% | 95.00% | 95.00% | 95.00% | - |
+| ResNet18 improved | 93.95% | 94.53% | 93.30% | 93.91% | 98.56% |
 
-**ResNet18 baseline** = pretrained backbone with `layer4` fine-tuned.
-**ResNet18 improved** = `layer3` + `layer4` + head trained with AdamW, discriminative learning rates, conservative augmentation, mixed precision and early stopping. Starts from the baseline weights.
+**ResNet18 baseline** = pretrained backbone with `layer4` fine-tuned (86.50% validation).
+**ResNet18 improved** = `layer3` + `layer4` + head trained with AdamW, discriminative learning rates, conservative augmentation, mixed precision and early stopping, starting from the baseline weights (94.75% validation).
+
+Improvement over the baseline: **+9.0 accuracy points**.
+
+These are the results of the run saved in the notebook. Training is stochastic (augmentation, weight initialisation, early stopping), so a fresh run can differ by about one accuracy point.
 
 ---
 
